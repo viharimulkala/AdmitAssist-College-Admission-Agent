@@ -1,0 +1,498 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "disclaimer": "⚠️ SAMPLE DATA ONLY – For demonstration purposes. Not real current admission information. Verify all details from official college websites before applying.",
+    "last_updated": "2024-01 (SAMPLE)",
+    "source": "Fabricated sample data for AICTE Agentic AI demo"
+  },
+  "colleges": [
+    {
+      "id": "IIT_BOMBAY",
+      "name": "IIT Bombay",
+      "full_name": "Indian Institute of Technology Bombay",
+      "location": "Mumbai, Maharashtra",
+      "type": "Government – Central",
+      "established": 1958,
+      "naac_grade": "A++ (SAMPLE)",
+      "nirf_rank": 3,
+      "website": "https://www.iitb.ac.in",
+      "overview": "IIT Bombay is one of India's premier engineering institutions, known for excellence in science and technology education and research.",
+      "courses": [
+        {
+          "name": "B.Tech Computer Science and Engineering",
+          "duration": "4 years",
+          "seats_general": 60,
+          "seats_obc": 32,
+          "seats_sc": 18,
+          "seats_st": 9,
+          "seats_ews": 13,
+          "total_seats": 132,
+          "annual_fees_inr": 100000,
+          "hostel_fees_inr": 40000,
+          "eligibility": {
+            "exam": "JEE Advanced",
+            "min_marks_12th": "75% aggregate (65% for SC/ST)",
+            "subjects": "Physics, Chemistry, Mathematics in Class 12",
+            "jee_advanced_rank": "General: top 2000 CRL (SAMPLE estimate)",
+            "age_limit": "Below 25 years (27 for SC/ST) as on October 1 of admission year"
+          },
+          "application": {
+            "portal": "JoSAA – josaa.nic.in",
+            "procedure": "Register on JoSAA portal → Fill choices → Participate in seat allotment rounds",
+            "documents": ["Class 10 marksheet", "Class 12 marksheet", "JEE Advanced rank card", "Category certificate (if applicable)", "ID proof", "Passport photo"]
+          },
+          "deadlines": {
+            "jee_main_registration": "January (SAMPLE)",
+            "jee_advanced_registration": "May (SAMPLE)",
+            "josaa_registration": "June (SAMPLE)",
+            "admission_confirmation": "July (SAMPLE)"
+          },
+          "highlights": ["World-class research labs", "Strong placement record", "Active startup ecosystem – E-Cell", "International exchange programs"]
+        },
+        {
+          "name": "B.Tech Electrical Engineering",
+          "duration": "4 years",
+          "total_seats": 95,
+          "annual_fees_inr": 100000,
+          "hostel_fees_inr": 40000,
+          "eligibility": {
+            "exam": "JEE Advanced",
+            "min_marks_12th": "75% aggregate",
+            "subjects": "Physics, Chemistry, Mathematics in Class 12",
+            "jee_advanced_rank": "General: top 3000 CRL (SAMPLE estimate)"
+          },
+          "application": {
+            "portal": "JoSAA – josaa.nic.in",
+            "procedure": "Same as CSE – via JoSAA counselling"
+          }
+        },
+        {
+          "name": "M.Tech Computer Science",
+          "duration": "2 years",
+          "total_seats": 60,
+          "annual_fees_inr": 75000,
+          "eligibility": {
+            "exam": "GATE (CS/IT paper)",
+            "min_gate_score": "Highly competitive – top percentile (SAMPLE)",
+            "qualification": "B.Tech/B.E. in CS/IT or related field with 60% aggregate"
+          },
+          "application": {
+            "portal": "COAP – coap.iitd.ac.in (coordinated admissions portal)",
+            "procedure": "Apply via COAP after GATE result"
+          },
+          "deadlines": {
+            "gate_exam": "February (SAMPLE)",
+            "application_open": "March (SAMPLE)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "IIT_DELHI",
+      "name": "IIT Delhi",
+      "full_name": "Indian Institute of Technology Delhi",
+      "location": "New Delhi, Delhi",
+      "type": "Government – Central",
+      "established": 1961,
+      "naac_grade": "A++ (SAMPLE)",
+      "nirf_rank": 2,
+      "website": "https://home.iitd.ac.in",
+      "overview": "IIT Delhi is among India's top technical universities, offering undergraduate, postgraduate, and doctoral programs across engineering, science, and management.",
+      "courses": [
+        {
+          "name": "B.Tech Computer Science and Engineering",
+          "duration": "4 years",
+          "total_seats": 120,
+          "annual_fees_inr": 100000,
+          "hostel_fees_inr": 38000,
+          "eligibility": {
+            "exam": "JEE Advanced",
+            "min_marks_12th": "75% aggregate (65% for SC/ST)",
+            "subjects": "Physics, Chemistry, Mathematics",
+            "jee_advanced_rank": "General: top 1500 CRL (SAMPLE estimate)"
+          },
+          "application": {
+            "portal": "JoSAA – josaa.nic.in"
+          },
+          "deadlines": {
+            "josaa_registration": "June (SAMPLE)"
+          }
+        },
+        {
+          "name": "B.Tech Mechanical Engineering",
+          "duration": "4 years",
+          "total_seats": 115,
+          "annual_fees_inr": 100000,
+          "eligibility": {
+            "exam": "JEE Advanced",
+            "min_marks_12th": "75% aggregate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "NIT_TRICHY",
+      "name": "NIT Trichy",
+      "full_name": "National Institute of Technology Tiruchirappalli",
+      "location": "Tiruchirappalli, Tamil Nadu",
+      "type": "Government – Central (NIT)",
+      "established": 1964,
+      "naac_grade": "A++ (SAMPLE)",
+      "nirf_rank": 9,
+      "website": "https://www.nitt.edu",
+      "overview": "NIT Trichy is consistently ranked among the top NITs in India, known for its strong academics, research culture, and excellent placement record.",
+      "courses": [
+        {
+          "name": "B.Tech Computer Science and Engineering",
+          "duration": "4 years",
+          "total_seats": 156,
+          "annual_fees_inr": 62500,
+          "hostel_fees_inr": 25000,
+          "eligibility": {
+            "exam": "JEE Main",
+            "min_marks_12th": "75% aggregate (65% for SC/ST) or top 20 percentile in board",
+            "subjects": "Physics, Chemistry, Mathematics",
+            "jee_main_percentile": "General: 99+ percentile (SAMPLE estimate for home state)",
+            "home_state_quota": "50% seats for Tamil Nadu state quota; 50% All India Quota (AIQ)"
+          },
+          "application": {
+            "portal": "JoSAA (AIQ) and CSAB / State counselling (state quota)",
+            "procedure": "JEE Main → JoSAA counselling for AIQ seats → TANCA counselling for state quota seats"
+          },
+          "deadlines": {
+            "jee_main_session1": "January-February (SAMPLE)",
+            "jee_main_session2": "April (SAMPLE)",
+            "josaa_registration": "June (SAMPLE)"
+          },
+          "highlights": ["Consistent top-10 NIT ranking", "Strong alumni network", "Active placement cell"]
+        },
+        {
+          "name": "B.Tech Electronics and Communication Engineering",
+          "duration": "4 years",
+          "total_seats": 120,
+          "annual_fees_inr": 62500,
+          "eligibility": {
+            "exam": "JEE Main",
+            "min_marks_12th": "75% aggregate"
+          }
+        },
+        {
+          "name": "B.Tech Civil Engineering",
+          "duration": "4 years",
+          "total_seats": 120,
+          "annual_fees_inr": 62500,
+          "eligibility": {
+            "exam": "JEE Main"
+          }
+        }
+      ]
+    },
+    {
+      "id": "BITS_PILANI",
+      "name": "BITS Pilani",
+      "full_name": "Birla Institute of Technology and Science, Pilani",
+      "location": "Pilani, Rajasthan",
+      "type": "Deemed University – Private",
+      "established": 1964,
+      "naac_grade": "A (SAMPLE)",
+      "nirf_rank": 25,
+      "website": "https://www.bits-pilani.ac.in",
+      "overview": "BITS Pilani is a leading private engineering institution known for its flexible academic system, dual-degree programs, and strong industry connections.",
+      "courses": [
+        {
+          "name": "B.E. Computer Science",
+          "duration": "4 years",
+          "total_seats": 200,
+          "annual_fees_inr": 480000,
+          "hostel_fees_inr": 90000,
+          "eligibility": {
+            "exam": "BITSAT",
+            "min_marks_12th": "75% aggregate in PCM; minimum 60% in each subject",
+            "bitsat_score": "General: 380+ out of 450 (SAMPLE estimate)"
+          },
+          "application": {
+            "portal": "bitsadmission.com",
+            "procedure": "Register on BITS admission portal → Take BITSAT online exam → Fill preferences in iteration rounds",
+            "documents": ["Class 12 marksheet", "BITSAT scorecard", "Category certificate if applicable", "Transfer certificate"]
+          },
+          "deadlines": {
+            "bitsat_registration": "January (SAMPLE)",
+            "bitsat_exam": "May-June (SAMPLE)",
+            "iteration_rounds": "June-July (SAMPLE)"
+          },
+          "highlights": ["Dual degree (B.E. + M.S.) option", "Practice School internship program", "No reservation policy (merit-only admission)", "4 campuses: Pilani, Goa, Hyderabad, Dubai"]
+        },
+        {
+          "name": "B.E. Electronics and Instrumentation",
+          "duration": "4 years",
+          "total_seats": 80,
+          "annual_fees_inr": 480000,
+          "eligibility": {
+            "exam": "BITSAT",
+            "bitsat_score": "350+ (SAMPLE estimate)"
+          }
+        },
+        {
+          "name": "M.Sc. (Hons) Mathematics",
+          "duration": "5 years (integrated)",
+          "total_seats": 80,
+          "annual_fees_inr": 480000,
+          "eligibility": {
+            "exam": "BITSAT",
+            "min_marks_12th": "75% aggregate in PCM"
+          }
+        }
+      ]
+    },
+    {
+      "id": "VIT_VELLORE",
+      "name": "VIT Vellore",
+      "full_name": "Vellore Institute of Technology",
+      "location": "Vellore, Tamil Nadu",
+      "type": "Deemed University – Private",
+      "established": 1984,
+      "naac_grade": "A++ (SAMPLE)",
+      "nirf_rank": 11,
+      "website": "https://vit.ac.in",
+      "overview": "VIT Vellore is a large private university known for its extensive course offerings, large intake, modern infrastructure, and good placement statistics.",
+      "courses": [
+        {
+          "name": "B.Tech Computer Science and Engineering",
+          "duration": "4 years",
+          "total_seats": 1200,
+          "annual_fees_inr": 198000,
+          "hostel_fees_inr": 70000,
+          "specializations": ["AI & Machine Learning", "Cyber Security", "IoT", "Data Science", "Blockchain", "Cloud Computing"],
+          "eligibility": {
+            "exam": "VITEEE (VIT own exam)",
+            "min_marks_12th": "60% aggregate in PCM (Physics, Chemistry, Maths/Biology/Computer Science)",
+            "viteee_score": "Rank-based allotment; CSE typically requires rank within 5000 (SAMPLE estimate)"
+          },
+          "application": {
+            "portal": "vit.ac.in/viteee",
+            "procedure": "Fill online application → Pay fee → Register for VITEEE → Take exam (online/offline) → Counselling based on rank",
+            "application_fee": "1150 INR (SAMPLE)"
+          },
+          "deadlines": {
+            "application_open": "October-November of previous year (SAMPLE)",
+            "application_close": "March (SAMPLE)",
+            "viteee_exam": "April (SAMPLE)",
+            "counselling": "May-June (SAMPLE)"
+          },
+          "highlights": ["Very large intake – higher admission chances", "Multiple specialization streams within CSE", "Good industry tie-ups and placement support", "Fully residential campus"]
+        },
+        {
+          "name": "B.Tech Electronics and Communication Engineering",
+          "duration": "4 years",
+          "total_seats": 600,
+          "annual_fees_inr": 198000,
+          "eligibility": {
+            "exam": "VITEEE",
+            "min_marks_12th": "60% in PCM"
+          }
+        },
+        {
+          "name": "B.Tech Mechanical Engineering",
+          "duration": "4 years",
+          "total_seats": 400,
+          "annual_fees_inr": 198000,
+          "eligibility": {
+            "exam": "VITEEE",
+            "min_marks_12th": "60% in PCM"
+          }
+        }
+      ]
+    },
+    {
+      "id": "DELHI_UNIV_SOL",
+      "name": "University of Delhi",
+      "full_name": "University of Delhi (DU) – Selected Colleges",
+      "location": "Delhi",
+      "type": "Government – Central University",
+      "established": 1922,
+      "naac_grade": "A++ (SAMPLE)",
+      "website": "https://www.du.ac.in",
+      "overview": "University of Delhi offers undergraduate and postgraduate programs across humanities, science, commerce, and professional courses through its affiliated colleges.",
+      "courses": [
+        {
+          "name": "B.Sc. (Hons) Computer Science",
+          "duration": "3 years",
+          "total_seats_approx": 5000,
+          "annual_fees_inr": 15000,
+          "eligibility": {
+            "exam": "CUET (Common University Entrance Test)",
+            "min_marks_12th": "50% aggregate; Maths compulsory",
+            "cuet_subjects": "Mathematics domain subject + General Test recommended"
+          },
+          "application": {
+            "portal": "cuet.samarth.ac.in",
+            "procedure": "Register for CUET → Appear for exam → Apply to DU colleges through CSAS (Common Seat Allocation System) → Document verification"
+          },
+          "deadlines": {
+            "cuet_registration": "February-March (SAMPLE)",
+            "cuet_exam": "May-June (SAMPLE)",
+            "du_csas_round1": "July (SAMPLE)"
+          },
+          "highlights": ["Very affordable fees", "Prestigious central university", "Admission merit-based via CUET (no management quota)"]
+        },
+        {
+          "name": "B.A. (Hons) Economics",
+          "duration": "3 years",
+          "annual_fees_inr": 12000,
+          "eligibility": {
+            "exam": "CUET",
+            "cuet_subjects": "Economics/Mathematics domain + General Test"
+          }
+        }
+      ]
+    },
+    {
+      "id": "SRCC_DELHI",
+      "name": "Shri Ram College of Commerce (SRCC)",
+      "full_name": "Shri Ram College of Commerce, University of Delhi",
+      "location": "North Campus, Delhi",
+      "type": "Government – Affiliated to Delhi University",
+      "established": 1926,
+      "overview": "SRCC is India's most prestigious commerce college, offering B.Com (Hons) and Economics (Hons) programs.",
+      "courses": [
+        {
+          "name": "B.Com (Hons)",
+          "duration": "3 years",
+          "total_seats": 530,
+          "annual_fees_inr": 11000,
+          "eligibility": {
+            "exam": "CUET",
+            "min_12th_percentage": "Historically required 95%+ (SAMPLE – varies by year)",
+            "cuet_subjects": "Accountancy, Business Studies, or Mathematics recommended"
+          },
+          "highlights": ["Extremely competitive cutoffs", "Prestigious alumni network", "Gateway to top MBA programs", "Affordable government college fees"]
+        }
+      ]
+    },
+    {
+      "id": "MANIPAL_MIT",
+      "name": "Manipal Institute of Technology",
+      "full_name": "Manipal Institute of Technology, Manipal",
+      "location": "Manipal, Karnataka",
+      "type": "Deemed University – Private",
+      "established": 1957,
+      "naac_grade": "A++ (SAMPLE)",
+      "nirf_rank": 45,
+      "website": "https://manipal.edu/mit.html",
+      "overview": "MIT Manipal is a well-regarded private engineering institute known for its cosmopolitan campus, diverse programs, and consistent placement record.",
+      "courses": [
+        {
+          "name": "B.Tech Computer Science and Engineering",
+          "duration": "4 years",
+          "total_seats": 300,
+          "annual_fees_inr": 420000,
+          "hostel_fees_inr": 120000,
+          "eligibility": {
+            "exam": "MET (Manipal Entrance Test) or JEE Main score",
+            "min_marks_12th": "50% aggregate in PCM",
+            "met_score": "Good MET score or JEE Main percentile 85+ (SAMPLE estimate)"
+          },
+          "application": {
+            "portal": "manipal.edu/mu/admissions",
+            "procedure": "Online application → MET exam (or use JEE Main score) → Merit list → Counselling"
+          },
+          "deadlines": {
+            "met_registration": "December-January (SAMPLE)",
+            "met_exam": "April-May (SAMPLE)"
+          }
+        }
+      ]
+    }
+  ],
+  "entrance_exams": [
+    {
+      "name": "JEE Main",
+      "full_name": "Joint Entrance Examination – Main",
+      "conducted_by": "National Testing Agency (NTA)",
+      "frequency": "Twice a year (Session 1: January-February, Session 2: April) – SAMPLE",
+      "mode": "Online (Computer Based Test)",
+      "applicable_for": ["NITs", "IIITs", "GFTIs", "Some state colleges", "Qualification for JEE Advanced"],
+      "subjects": "Physics, Chemistry, Mathematics",
+      "total_marks": 300,
+      "duration": "3 hours",
+      "website": "jeemain.nta.nic.in"
+    },
+    {
+      "name": "JEE Advanced",
+      "full_name": "Joint Entrance Examination – Advanced",
+      "conducted_by": "IITs (rotational basis)",
+      "frequency": "Once a year (typically May-June) – SAMPLE",
+      "prerequisite": "Must qualify JEE Main; typically top 2.5 lakh ranks eligible",
+      "applicable_for": ["All 23 IITs"],
+      "website": "jeeadv.ac.in"
+    },
+    {
+      "name": "BITSAT",
+      "full_name": "BITS Admission Test",
+      "conducted_by": "BITS Pilani",
+      "frequency": "Once a year (May-June) – SAMPLE",
+      "applicable_for": ["BITS Pilani all campuses"],
+      "total_marks": 450,
+      "website": "bitsadmission.com"
+    },
+    {
+      "name": "VITEEE",
+      "full_name": "VIT Engineering Entrance Examination",
+      "conducted_by": "VIT University",
+      "frequency": "Once a year (April) – SAMPLE",
+      "applicable_for": ["VIT Vellore", "VIT Chennai", "VIT-AP", "VIT Bhopal"],
+      "website": "vit.ac.in/viteee"
+    },
+    {
+      "name": "CUET",
+      "full_name": "Common University Entrance Test",
+      "conducted_by": "National Testing Agency (NTA)",
+      "frequency": "Once a year (May-June) – SAMPLE",
+      "applicable_for": ["Central Universities including DU, JNU, BHU", "Many state and private universities"],
+      "website": "cuet.samarth.ac.in"
+    },
+    {
+      "name": "GATE",
+      "full_name": "Graduate Aptitude Test in Engineering",
+      "conducted_by": "IITs and IISc (rotational)",
+      "frequency": "Once a year (February) – SAMPLE",
+      "applicable_for": ["M.Tech admissions at IITs, NITs, IIITs", "PSU recruitment"],
+      "website": "gate.iitb.ac.in"
+    },
+    {
+      "name": "MHT-CET",
+      "full_name": "Maharashtra Common Entrance Test",
+      "conducted_by": "State CET Cell, Maharashtra",
+      "applicable_for": ["Engineering and Pharmacy colleges in Maharashtra"],
+      "website": "cetcell.mahacet.org"
+    }
+  ],
+  "general_info": {
+    "reservation_policy_india": {
+      "description": "Government colleges follow OBC: 27%, SC: 15%, ST: 7.5%, EWS: 10% reservation horizontally. Actual implementation varies by institution type.",
+      "note": "SAMPLE – Verify from official sources"
+    },
+    "scholarship_info": [
+      {
+        "name": "National Scholarship Portal (NSP)",
+        "description": "Central government scholarships for SC/ST/OBC/minority students",
+        "website": "scholarships.gov.in"
+      },
+      {
+        "name": "AICTE Pragati Scholarship",
+        "description": "For girl students in AICTE-approved technical institutions",
+        "website": "aicte-india.org"
+      },
+      {
+        "name": "AICTE Saksham Scholarship",
+        "description": "For specially-abled students in AICTE-approved institutions"
+      }
+    ],
+    "useful_portals": [
+      { "name": "JoSAA", "url": "josaa.nic.in", "purpose": "IIT, NIT, IIIT seat allotment" },
+      { "name": "CSAB", "url": "csab.nic.in", "purpose": "Spot round for NIT+ vacancies" },
+      { "name": "COAP", "url": "coap.iitd.ac.in", "purpose": "Coordinated M.Tech admissions at IITs" },
+      { "name": "NIRF", "url": "nirfindia.org", "purpose": "Official India college rankings" }
+    ]
+  }
+}

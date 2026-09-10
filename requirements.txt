@@ -1,0 +1,21 @@
+# ── Core web framework ────────────────────────────────────────────────────────
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+python-multipart==0.0.9
+
+# ── Pydantic (FastAPI uses this for data validation) ─────────────────────────
+pydantic==2.7.1
+
+# ── RAG / retrieval ───────────────────────────────────────────────────────────
+scikit-learn==1.4.2
+numpy==1.26.4
+
+# ── IBM watsonx.ai (IBM Granite LLM) ─────────────────────────────────────────
+# Required only when WATSONX_API_KEY and WATSONX_PROJECT_ID are configured.
+# The app runs in demo mode without these.
+# v1.7.1+ required: earlier versions (<=1.0.8) pull torch at import time,
+# causing WinError 1114 (c10.dll) on Windows CPU-only environments.
+ibm-watsonx-ai==1.7.1
+
+# ── Environment variable loading ──────────────────────────────────────────────
+python-dotenv==1.0.1

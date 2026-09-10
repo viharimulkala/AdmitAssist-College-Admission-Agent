@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+.DS_Store
+_check_sdk.py
+_diagnose*.py
+_list_models.py
+_test_llm*.py
+_trace_dll.py
+_update_env.py
+_verify_fix.py

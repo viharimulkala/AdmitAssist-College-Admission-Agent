@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>AdmitAssist | AI Admission Copilot</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ================= TOP BAR ================= -->
+
+<header class="topbar">
+
+  <div class="brand">
+
+    <div class="brand-logo">
+      <span>✦</span>
+    </div>
+
+    <div>
+      <div class="brand-title">AdmitAssist</div>
+      <div class="brand-subtitle">AI Admission Copilot</div>
+    </div>
+
+  </div>
+
+
+  <div class="top-status">
+
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      System Online
+    </div>
+
+    <div class="tech-pill">
+      IBM Granite
+    </div>
+
+    <div class="tech-pill">
+      RAG
+    </div>
+
+    <div id="demo-badge" class="tech-pill demo hidden">
+      Demo Mode
+    </div>
+
+  </div>
+
+</header>
+
+
+<!-- ================= DISCLAIMER ================= -->
+
+<div class="notice" id="disclaimer-banner">
+
+  <div class="notice-left">
+    <span class="notice-icon">⚠</span>
+
+    <div>
+      <strong>Demonstration Environment</strong>
+      <span>
+        Sample college data is being used. Verify real admission information from official sources.
+      </span>
+    </div>
+  </div>
+
+  <button
+    class="notice-close"
+    onclick="document.getElementById('disclaimer-banner').style.display='none'"
+  >
+    ×
+  </button>
+
+</div>
+
+
+<!-- ================= APPLICATION ================= -->
+
+<div class="app-shell">
+
+
+  <!-- ================= SIDEBAR ================= -->
+
+  <aside class="sidebar">
+
+    <div class="sidebar-top">
+
+      <div class="profile-heading">
+
+        <div class="profile-icon">
+          👤
+        </div>
+
+        <div>
+          <h2>Student Profile</h2>
+          <p>Personalise your results</p>
+        </div>
+
+      </div>
+
+
+      <form id="profile-form">
+
+
+        <div class="field">
+
+          <label for="student-name">Student name</label>
+
+          <input
+            type="text"
+            id="student-name"
+            placeholder="Your name"
+          >
+
+        </div>
+
+
+        <div class="field-row">
+
+          <div class="field">
+
+            <label for="marks-12th">Class 12</label>
+
+            <div class="input-unit">
+              <input
+                type="number"
+                id="marks-12th"
+                min="0"
+                max="100"
+                step="0.1"
+                placeholder="92.5"
+              >
+              <span>%</span>
+            </div>
+
+          </div>
+
+
+          <div class="field">
+
+            <label for="jee-main-pct">JEE Main</label>
+
+            <input
+              type="number"
+              id="jee-main-pct"
+              min="0"
+              max="100"
+              step="0.01"
+              placeholder="98.5"
+            >
+
+          </div>
+
+        </div>
+
+
+        <div class="field">
+
+          <label for="jee-adv-rank">JEE Advanced Rank</label>
+
+          <input
+            type="number"
+            id="jee-adv-rank"
+            min="1"
+            placeholder="5000"
+          >
+
+        </div>
+
+
+        <div class="field">
+
+          <label for="gate-score">GATE Score</label>
+
+          <input
+            type="number"
+            id="gate-score"
+            min="0"
+            max="100"
+            step="0.01"
+            placeholder="65.2"
+          >
+
+        </div>
+
+
+        <div class="field">
+
+          <label for="category">Category</label>
+
+          <select id="category">
+
+            <option value="">Select category</option>
+            <option>General</option>
+            <option>OBC-NCL</option>
+            <option>SC</option>
+            <option>ST</option>
+            <option>EWS</option>
+            <option>PwD</option>
+
+          </select>
+
+        </div>
+
+
+        <div class="field">
+
+          <label for="preferred-course">Preferred course</label>
+
+          <input
+            type="text"
+            id="preferred-course"
+            placeholder="B.Tech CSE"
+          >
+
+        </div>
+
+
+        <div class="field">
+
+          <label for="location-pref">Preferred location</label>
+
+          <input
+            type="text"
+            id="location-pref"
+            placeholder="South India / Any"
+          >
+
+        </div>
+
+
+        <div class="field">
+
+          <label for="budget">Annual budget</label>
+
+          <div class="input-prefix">
+
+            <span>₹</span>
+
+            <input
+              type="number"
+              id="budget"
+              min="0"
+              step="10000"
+              placeholder="200000"
+            >
+
+          </div>
+
+        </div>
+
+
+        <div class="field">
+
+          <label for="college-type">College type</label>
+
+          <select id="college-type">
+
+            <option value="Any">Any</option>
+            <option value="Government">Government / Public</option>
+            <option value="Private">Private / Deemed</option>
+
+          </select>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="primary-action"
+          onclick="getPersonalisedSuggestions()"
+        >
+          <span>✦</span>
+          Find My Colleges
+        </button>
+
+
+        <button
+          type="button"
+          class="clear-action"
+          onclick="clearProfile()"
+        >
+          Clear profile
+        </button>
+
+      </form>
+
+    </div>
+
+
+    <div class="sidebar-bottom">
+
+      <div class="security-card">
+
+        <div class="security-icon">
+          🔐
+        </div>
+
+        <div>
+          <strong>Session protected</strong>
+          <span>Profile data is used for this session only.</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </aside>
+
+
+  <!-- ================= MAIN ================= -->
+
+  <main class="workspace">
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+      <div class="hero-copy">
+
+        <div class="eyebrow">
+          <span></span>
+          AI ADMISSION INTELLIGENCE
+        </div>
+
+        <h1>
+          Your journey to the
+          <em>right college</em>
+          starts here.
+        </h1>
+
+        <p>
+          Ask questions, explore colleges, compare options,
+          and understand admission requirements with
+          AI-powered guidance.
+        </p>
+
+      </div>
+
+
+      <div class="hero-card">
+
+        <div class="hero-card-top">
+          <span class="mini-label">POWERED BY</span>
+          <span class="mini-status">● LIVE</span>
+        </div>
+
+        <div class="hero-model">
+          <div class="model-symbol">✦</div>
+
+          <div>
+            <strong>IBM Granite</strong>
+            <span>Retrieval-Augmented Generation</span>
+          </div>
+        </div>
+
+        <div class="hero-line"></div>
+
+        <div class="hero-stats">
+
+          <div>
+            <strong>RAG</strong>
+            <span>Grounded answers</span>
+          </div>
+
+          <div>
+            <strong>AI</strong>
+            <span>Natural language</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= TABS ================= -->
+
+    <nav class="workspace-tabs">
+
+      <button
+        class="tab-btn active"
+        onclick="switchTab('chat', this)"
+      >
+        <span>✦</span>
+        AI Copilot
+      </button>
+
+      <button
+        class="tab-btn"
+        onclick="switchTab('compare', this)"
+      >
+        <span>⇄</span>
+        Compare
+      </button>
+
+      <button
+        class="tab-btn"
+        onclick="switchTab('howto', this)"
+      >
+        <span>◎</span>
+        Architecture
+      </button>
+
+    </nav>
+
+
+    <!-- ================= CHAT ================= -->
+
+    <section id="tab-chat" class="tab-panel active">
+
+      <div class="copilot-header">
+
+        <div class="copilot-title">
+
+          <div class="ai-avatar">
+            ✦
+          </div>
+
+          <div>
+            <h2>AdmitAssist AI</h2>
+
+            <p>
+              Your intelligent admission companion
+            </p>
+          </div>
+
+        </div>
+
+        <div class="grounded-status">
+          <span></span>
+          Grounded by RAG
+        </div>
+
+      </div>
+
+
+      <div id="chat-messages" class="chat-messages">
+
+        <!-- Initial welcome message -->
+
+        <div class="message assistant-message">
+
+          <div class="msg-avatar">
+            ✦
+          </div>
+
+          <div class="msg-body">
+
+            <div class="msg-name">
+              AdmitAssist AI
+              <span>IBM Granite</span>
+            </div>
+
+            <div class="msg-text">
+
+              <p>
+                <strong>Welcome to AdmitAssist.</strong>
+              </p>
+
+              <p>
+                I can help you explore college admissions,
+                eligibility, fees, scholarships, deadlines,
+                applications and personalised options.
+              </p>
+
+              <div class="welcome-grid">
+
+                <div>
+                  <span>01</span>
+                  <strong>Explore</strong>
+                  <small>Colleges & courses</small>
+                </div>
+
+                <div>
+                  <span>02</span>
+                  <strong>Understand</strong>
+                  <small>Eligibility & cutoffs</small>
+                </div>
+
+                <div>
+                  <span>03</span>
+                  <strong>Compare</strong>
+                  <small>Multiple colleges</small>
+                </div>
+
+                <div>
+                  <span>04</span>
+                  <strong>Plan</strong>
+                  <small>Admission journey</small>
+                </div>
+
+              </div>
+
+              <div class="demo-warning">
+                <span>⚠</span>
+
+                <div>
+                  <strong>Sample knowledge base</strong>
+                  <br>
+                  The current application uses fabricated
+                  demonstration data.
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- QUICK PROMPTS -->
+
+      <div class="prompt-area">
+
+        <div class="prompt-title">
+          <span>Suggested questions</span>
+          <i></i>
+        </div>
+
+        <div class="quick-chips">
+
+          <button
+            class="chip"
+            onclick="quickQuery('What are the eligibility criteria for IIT Bombay CSE?')"
+          >
+            <span>🎯</span>
+            IIT Bombay CSE eligibility
+          </button>
+
+          <button
+            class="chip"
+            onclick="quickQuery('What are the fees at BITS Pilani?')"
+          >
+            <span>₹</span>
+            BITS Pilani fees
+          </button>
+
+          <button
+            class="chip"
+            onclick="quickQuery('How to apply to NIT Trichy?')"
+          >
+            <span>→</span>
+            NIT Trichy application
+          </button>
+
+          <button
+            class="chip"
+            onclick="quickQuery('Tell me about JEE Advanced exam')"
+          >
+            <span>?</span>
+            JEE Advanced
+          </button>
+
+          <button
+            class="chip"
+            onclick="quickQuery('What scholarships are available for engineering students?')"
+          >
+            <span>★</span>
+            Scholarships
+          </button>
+
+          <button
+            class="chip"
+            onclick="quickQuery('What is the admission procedure for VIT Vellore?')"
+          >
+            <span>◆</span>
+            VIT admission
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- INPUT -->
+
+      <div class="composer">
+
+        <div class="composer-main">
+
+          <div class="composer-symbol">
+            ✦
+          </div>
+
+          <textarea
+            id="chat-input"
+            rows="2"
+            placeholder="Ask AdmitAssist anything about college admissions..."
+            onkeydown="handleChatKey(event)"
+          ></textarea>
+
+          <button
+            class="send-btn"
+            onclick="sendChat()"
+            title="Send"
+          >
+
+            <svg
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+
+              <path
+                d="M22 2L11 13"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+
+              <path
+                d="M22 2L15 22L11 13L2 9L22 2Z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+
+            </svg>
+
+          </button>
+
+        </div>
+
+        <div class="composer-footer">
+
+          <span>Ctrl + Enter to send</span>
+
+          <span>
+            Answers are generated from retrieved context
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= COMPARE ================= -->
+
+    <section
+      id="tab-compare"
+      class="tab-panel hidden"
+    >
+
+      <div class="page-header">
+
+        <div class="page-icon">
+          ⇄
+        </div>
+
+        <div>
+          <h2>College Comparison</h2>
+          <p>
+            Put multiple colleges side by side and make
+            an informed decision.
+          </p>
+        </div>
+
+      </div>
+
+
+      <div class="compare-card">
+
+        <div class="compare-card-title">
+          Select institutions
+          <span>Choose 2–4</span>
+        </div>
+
+
+        <div
+          class="checkbox-grid"
+          id="college-checkboxes"
+        >
+
+          <label class="college-option">
+            <input type="checkbox" value="IIT Bombay">
+            <span class="fake-check">✓</span>
+            <span>IIT Bombay</span>
+          </label>
+
+          <label class="college-option">
+            <input type="checkbox" value="IIT Delhi">
+            <span class="fake-check">✓</span>
+            <span>IIT Delhi</span>
+          </label>
+
+          <label class="college-option">
+            <input type="checkbox" value="NIT Trichy">
+            <span class="fake-check">✓</span>
+            <span>NIT Trichy</span>
+          </label>
+
+          <label class="college-option">
+            <input type="checkbox" value="BITS Pilani">
+            <span class="fake-check">✓</span>
+            <span>BITS Pilani</span>
+          </label>
+
+          <label class="college-option">
+            <input type="checkbox" value="VIT Vellore">
+            <span class="fake-check">✓</span>
+            <span>VIT Vellore</span>
+          </label>
+
+          <label class="college-option">
+            <input type="checkbox" value="University of Delhi">
+            <span class="fake-check">✓</span>
+            <span>Delhi University</span>
+          </label>
+
+          <label class="college-option">
+            <input type="checkbox" value="SRCC">
+            <span class="fake-check">✓</span>
+            <span>SRCC</span>
+          </label>
+
+          <label class="college-option">
+            <input type="checkbox" value="Manipal">
+            <span class="fake-check">✓</span>
+            <span>MIT Manipal</span>
+          </label>
+
+        </div>
+
+
+        <div class="compare-controls">
+
+          <div class="field">
+
+            <label for="compare-aspect">
+              Comparison focus
+            </label>
+
+            <select id="compare-aspect">
+
+              <option value="all">
+                All — Overview
+              </option>
+
+              <option value="fees">
+                Fees
+              </option>
+
+              <option value="eligibility">
+                Eligibility / Cutoffs
+              </option>
+
+              <option value="deadlines">
+                Application Deadlines
+              </option>
+
+              <option value="application">
+                Application Procedure
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <button
+            class="primary-action compare-action"
+            onclick="runComparison()"
+          >
+            Compare Colleges
+            <span>→</span>
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <div
+        id="compare-result"
+        class="compare-result hidden"
+      ></div>
+
+    </section>
+
+
+    <!-- ================= ARCHITECTURE ================= -->
+
+    <section
+      id="tab-howto"
+      class="tab-panel hidden"
+    >
+
+      <div class="page-header">
+
+        <div class="page-icon">
+          ◈
+        </div>
+
+        <div>
+          <h2>How AdmitAssist Works</h2>
+          <p>
+            A Retrieval-Augmented Generation architecture
+            for grounded admission assistance.
+          </p>
+        </div>
+
+      </div>
+
+
+      <div class="architecture">
+
+        <div class="architecture-title">
+          <span>RAG PIPELINE</span>
+          <div></div>
+        </div>
+
+
+        <div class="arch-flow">
+
+
+          <div class="arch-node">
+
+            <div class="node-number">01</div>
+            <div class="node-icon">🧑‍🎓</div>
+
+            <h3>Student Query</h3>
+
+            <p>
+              Natural language question and optional profile
+            </p>
+
+          </div>
+
+
+          <div class="arch-connector">→</div>
+
+
+          <div class="arch-node">
+
+            <div class="node-number">02</div>
+            <div class="node-icon">🔍</div>
+
+            <h3>Query Understanding</h3>
+
+            <p>
+              Identifies intent and admission-related terms
+            </p>
+
+          </div>
+
+
+          <div class="arch-connector">→</div>
+
+
+          <div class="arch-node">
+
+            <div class="node-number">03</div>
+            <div class="node-icon">📚</div>
+
+            <h3>Retrieval</h3>
+
+            <p>
+              Finds relevant knowledge-base chunks
+            </p>
+
+          </div>
+
+
+          <div class="arch-connector">→</div>
+
+
+          <div class="arch-node">
+
+            <div class="node-number">04</div>
+            <div class="node-icon">🗄️</div>
+
+            <h3>Knowledge Base</h3>
+
+            <p>
+              College, course, fee and admission information
+            </p>
+
+          </div>
+
+
+          <div class="arch-connector">→</div>
+
+
+          <div class="arch-node granite-node">
+
+            <div class="node-number">05</div>
+            <div class="node-icon">✦</div>
+
+            <h3>IBM Granite</h3>
+
+            <p>
+              Generates a response from retrieved context
+            </p>
+
+          </div>
+
+
+          <div class="arch-connector">→</div>
+
+
+          <div class="arch-node">
+
+            <div class="node-number">06</div>
+            <div class="node-icon">✓</div>
+
+            <h3>Grounded Answer</h3>
+
+            <p>
+              Response with relevant source information
+            </p>
+
+          </div>
+
+
+        </div>
+
+      </div>
+
+
+      <div class="technology-grid">
+
+
+        <div class="info-card">
+
+          <div class="info-card-icon">⚙</div>
+
+          <h3>Technology Stack</h3>
+
+          <div class="info-list">
+
+            <div>
+              <span>Backend</span>
+              <strong>Python + FastAPI</strong>
+            </div>
+
+            <div>
+              <span>RAG Engine</span>
+              <strong>scikit-learn TF-IDF</strong>
+            </div>
+
+            <div>
+              <span>LLM</span>
+              <strong>IBM Granite</strong>
+            </div>
+
+            <div>
+              <span>Frontend</span>
+              <strong>HTML + CSS + JS</strong>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="info-card">
+
+          <div class="info-card-icon">⌁</div>
+
+          <h3>API Layer</h3>
+
+          <div class="endpoint">
+
+            <code>GET /</code>
+            <span>Health & KB status</span>
+
+          </div>
+
+          <div class="endpoint">
+
+            <code>POST /chat</code>
+            <span>RAG question answering</span>
+
+          </div>
+
+          <div class="endpoint">
+
+            <code>POST /compare</code>
+            <span>College comparison</span>
+
+          </div>
+
+          <div class="endpoint">
+
+            <code>POST /suggest</code>
+            <span>Personalised suggestions</span>
+
+          </div>
+
+        </div>
+
+
+        <div class="info-card">
+
+          <div class="info-card-icon">🛡</div>
+
+          <h3>Grounding Principles</h3>
+
+          <ul class="principles">
+
+            <li>Retrieved context first</li>
+            <li>Knowledge-base sources</li>
+            <li>Graceful fallback</li>
+            <li>Modular knowledge base</li>
+
+          </ul>
+
+        </div>
+
+
+        <div class="info-card">
+
+          <div class="info-card-icon">◆</div>
+
+          <h3>IBM Cloud</h3>
+
+          <p class="cloud-description">
+            The application uses IBM watsonx.ai services
+            and IBM Granite foundation models to generate
+            grounded admission responses.
+          </p>
+
+          <div class="cloud-badge">
+            IBM GRANITE
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="data-disclaimer">
+
+        <div class="data-warning-icon">
+          ⚠
+        </div>
+
+        <div>
+
+          <strong>Data Disclaimer</strong>
+
+          <p>
+            All college information used in this demonstration
+            is fabricated sample data. It is not real, current,
+            or official admission information. Always verify
+            admission requirements, fees and deadlines through
+            official sources.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+
+<!-- ================= LOADING ================= -->
+
+<div
+  id="loading-overlay"
+  class="loading-overlay hidden"
+>
+
+  <div class="loading-card">
+
+    <div class="loading-logo">
+      ✦
+    </div>
+
+    <div class="loading-ring"></div>
+
+    <h3>AdmitAssist is thinking</h3>
+
+    <p>
+      Retrieving relevant knowledge...
+    </p>
+
+    <div class="loading-bar">
+      <span></span>
+    </div>
+
+  </div>
+
+</div>
+
+
+<script src="app.js"></script>
+
+</body>
+</html>
