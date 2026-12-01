@@ -42,12 +42,13 @@ function switchTab(name, btn) {
     p.classList.remove('active');
     p.classList.add('hidden');
   });
+
   // Activate target
   btn.classList.add('active');
   const panel = document.getElementById(`tab-${name}`);
   panel.classList.remove('hidden');
   panel.classList.add('active');
-}python backend/main.py
+}
 
 // ── Profile helpers ───────────────────────────────────────────────────────────
 function buildProfile() {
