@@ -5,7 +5,7 @@
  * Handles chat, comparison, personalised suggestions, and profile.
  */
 
-const API_BASE = 'http://localhost:8000';
+const API_BASE = 'https://admitassist-college-admission-agent-1.onrender.com/';
 
 // ── State ────────────────────────────────────────────────────────────────────
 let isBusy = false;
